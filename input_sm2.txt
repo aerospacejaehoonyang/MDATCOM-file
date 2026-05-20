@@ -1,0 +1,290 @@
+* ============================================================
+* SM-2 SIMPLIFIED MISSILE DATCOM INPUT FILE
+* Unit: meter, degree
+* Body: tangent-ogive nose + cylindrical centerbody
+* FINSET1: fixed long strake / fixed stabilizing fin set
+* FINSET2: aft tail control fin set
+* Alpha sweep: 0, 5, 10, 15, 20, 25 deg
+* Mach sweep: 0.5, 1.0, 1.5, 2.0, 2.5
+* Altitude sweep: 0, 2, 5, 10, 20 km
+* XCG cases: 1.0 m and 2.0 m from nose tip
+* ============================================================
+
+DIM M
+DERIV DEG
+SOSE
+PLOT
+
+* ============================================================
+* CASE 01: XCG = 1.0 m, ALT = 0 km
+* ============================================================
+CASEID SM2_XCG_1M_ALT_0KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=0.,0.,0.,0.,0.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=1.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+$AXIBOD
+ TNOSE=OGIVE,
+ LNOSE=0.7788,
+ DNOSE=0.343,
+ LCENTR=3.9412,
+ DCENTR=0.343,
+ DEXIT=0.0,
+$
+$FINSET1
+ SECTYP=HEX,
+ NPANEL=4.,
+ PHIF=0.,90.,180.,270.,
+ SSPAN=0.1715,0.21722,0.21723,0.31120,
+ XLE=1.6150,1.71319,2.43477,2.53209,
+ CHORD=2.2860,2.1482,1.44462,1.22682,
+ ZUPPER=0.025,0.025,0.025,0.025,
+ ZLOWER=0.025,0.025,0.025,0.025,
+ LMAXU=0.5,0.5,0.5,0.5,
+ LMAXL=0.5,0.5,0.5,0.5,
+ LFLATU=0.0,0.0,0.0,0.0,
+ LFLATL=0.0,0.0,0.0,0.0,
+$
+$FINSET2
+ SECTYP=HEX,
+ NPANEL=4.,
+ PHIF=0.,90.,180.,270.,
+ SSPAN=0.1715,0.43566,0.53726,
+ XLE=4.3424,4.44896671,4.48997,
+ CHORD=0.36513,0.16902329,0.001,
+ ZUPPER=0.025,0.025,0.025,
+ ZLOWER=0.025,0.025,0.025,
+ LMAXU=0.5,0.5,0.5,
+ LMAXL=0.5,0.5,0.5,
+ LFLATU=0.0,0.0,0.0,
+ LFLATL=0.0,0.0,0.0,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 02: XCG = 1.0 m, ALT = 2 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_1M_ALT_2KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=2000.,2000.,2000.,2000.,2000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=1.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 03: XCG = 1.0 m, ALT = 5 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_1M_ALT_5KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=5000.,5000.,5000.,5000.,5000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=1.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 04: XCG = 1.0 m, ALT = 10 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_1M_ALT_10KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=10000.,10000.,10000.,10000.,10000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=1.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 05: XCG = 1.0 m, ALT = 20 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_1M_ALT_20KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=20000.,20000.,20000.,20000.,20000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=1.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 06: XCG = 2.0 m, ALT = 0 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_2M_ALT_0KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=0.,0.,0.,0.,0.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=2.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 07: XCG = 2.0 m, ALT = 2 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_2M_ALT_2KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=2000.,2000.,2000.,2000.,2000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=2.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 08: XCG = 2.0 m, ALT = 5 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_2M_ALT_5KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=5000.,5000.,5000.,5000.,5000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=2.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 09: XCG = 2.0 m, ALT = 10 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_2M_ALT_10KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=10000.,10000.,10000.,10000.,10000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=2.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+SAVE
+NEXT CASE
+
+* ============================================================
+* CASE 10: XCG = 2.0 m, ALT = 20 km
+* ============================================================
+DELETE FLTCON,REFQ
+CASEID SM2_XCG_2M_ALT_20KM
+$FLTCON
+ NALPHA=6.,
+ ALPHA=0.,5.,10.,15.,20.,25.,
+ NMACH=5.,
+ MACH=0.5,1.0,1.5,2.0,2.5,
+ ALT=20000.,20000.,20000.,20000.,20000.,
+$
+$REFQ
+ SREF=0.09235,
+ LREF=0.343,
+ LATREF=0.343,
+ XCG=2.0,
+ ZCG=0.0,
+ BLAYER=TURB,
+$
+DAMP
+NEXT CASE
